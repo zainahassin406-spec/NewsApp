@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches — FootballZone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="./M.CSS">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-2">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="./images/image-removebg-preview.png" alt="logo" class="ball-logo me-2">
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Matches.html">Matches</a></li>
+          <li class="nav-item"><a class="nav-link" href="Tables.html">Tables</a></li>
+          <li class="nav-item"><a class="nav-link" href="Statics.html">Statistics</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="header-left">
+      <div class="league-logo-placeholder" id="league-logo-wrap"></div>
+      <div class="header-title" id="league-title">LEAGUE MATCHES</div>
+    </div>
+    <div class="league-selector">
+      <select id="league-select" onchange="onLeagueChange()">
+        <option value="152" data-name="Premier League">Premier League</option>
+        <option value="207" data-name="La Liga">La Liga</option>
+        <option value="175" data-name="Serie A">Serie A</option>
+        <option value="302" data-name="Bundesliga">Bundesliga</option>
+        <option value="168" data-name="Ligue 1">Ligue 1</option>
+        <option value="244" data-name="Champions League">Champions League</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="date-filter-bar">
+    <div class="date-field">
+      <label>Date From</label>
+      <input type="date" id="date-from">
+    </div>
+    <div class="date-field">
+      <label>Date To</label>
+      <input type="date" id="date-to">
+    </div>
+    <!-- Team search filter -->
+    <div class="date-field">
+      <label>Team</label>
+      <input type="text" id="team-search" placeholder="e.g. Barcelona" oninput="onTeamInput()">
+    </div>
+    <button class="search-btn" onclick="loadMatches()" title="Search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMatches('all', this)">All</button>
+    <button class="filter-btn" onclick="filterMatches('live', this)"> Live </button>
+    <button class="filter-btn" onclick="filterMatches('finished', this)">Finished</button>
+    <button class="filter-btn" onclick="filterMatches('upcoming', this)">Upcoming</button>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-dot dot-live"></div>
+      Live: <span id="count-live">0</span>
+    </div>
+    <div class="stat-item">
+      <div class="stat-dot dot-finished"></div>
+      Finished: <span id="count-finished">0</span>
+    </div>
+    <div class="stat-item">
+      <div class="stat-dot dot-upcoming"></div>
+      Upcoming: <span id="count-upcoming">0</span>
+    </div>
+    <div class="stat-item">
+      <i class="fa-solid fa-list" style="color:var(--green);font-size:0.7rem"></i>
+      Total: <span id="count-total">0</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading Matches...</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="matches.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="Statics.css">
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-2">
+
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="./images/image-removebg-preview.png" alt="logo" class="ball-logo me-2">
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link " href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link " href="Matches.html">Matches</a></li>
+          <li class="nav-item"><a class="nav-link" href="Tables.html">Tables</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Statics.html">Statistics</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="header-left">
+      <div id="league-logo-wrap"></div>
+      <div class="header-title" id="league-title">STATISTICS</div>
+    </div>
+    <div class="league-selector">
+      <select id="league-select" onchange="onLeagueChange()">
+        <option value="152" data-name="Premier League">Premier League</option>
+        <option value="207" data-name="La Liga">La Liga</option>
+        <option value="175" data-name="Serie A">Serie A</option>
+        <option value="302" data-name="Bundesliga">Bundesliga</option>
+        <option value="168" data-name="Ligue 1">Ligue 1</option>
+        <option value="244" data-name="Champions League">Champions League</option>
+      </select>
+    </div>
+  </div>
+ 
+  <!-- TABS -->
+  <div class="stats-tabs">
+    <button class="tab-btn scorers-tab active" onclick="switchTab('scorers',this)">
+      <i class="fa-solid fa-futbol"></i> Top Scorers
+    </button>
+    <button class="tab-btn yellow-tab" onclick="switchTab('yellow',this)">
+      <span class="card-icon yellow"></span> Yellow Cards
+    </button>
+    <button class="tab-btn red-tab" onclick="switchTab('red',this)">
+      <span class="card-icon red"></span> Red Cards
+    </button>
+  </div>
+ 
+  <!-- CONTENT -->
+  <div class="content-area" id="content">
+    <div class="loading-state"><div class="spinner"></div><p>Loading Statistics...</p></div>
+  </div>
+ 
+  <script src="Statics.js"></script>
+</body>
+</html>

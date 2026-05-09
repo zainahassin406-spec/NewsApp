@@ -1,0 +1,189 @@
+:root {
+  --green: #00e676;
+  --dark: #0a0e1a;
+  --card-bg: #111827;
+  --border: rgba(0, 230, 118, 0.18);
+  --muted: #6b7280;
+  --light-text: #e5e7eb;
+
+  /* Standings page vars */
+  --bg: #0d0d1a;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --border2: #ffffff0f;
+  --accent: #00e676;
+  --accent2: #7c4dff;
+  --text: #e8e8f0;
+  --win: #00e676;
+  --draw: #90a4ae;
+  --loss: #ff5252;
+  --champ: #7c4dff;
+  --europa: #00b0ff;
+  --conf: #00e676;
+  --relegation: #ff5252;
+}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Roboto', sans-serif; min-height: 100vh; }
+ .navbar {
+  background: rgba(13, 13, 26, 0.97);
+  border-bottom: 1px solid rgba(0, 230, 118, 0.18);
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--accent) !important;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ball-logo {
+  width: 50px;
+  animation: spin 3s linear infinite;
+}
+
+.logo-hex {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-hex i { color: var(--bg); font-size: 1rem; }
+
+.nav-link {
+  color: var(--muted) !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem !important;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-link:hover,
+.nav-link.active { color: var(--accent) !important; }
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 1.1rem;
+  right: 1.1rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+    /* PAGE HEADER */
+    .page-header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .header-left { display: flex; align-items: center; gap: 1rem; }
+    .league-logo { height: 44px; width: 44px; object-fit: contain; }
+    .header-title { font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; color: var(--green); }
+    .league-selector select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.4rem 1rem;
+      font-family: 'Roboto', sans-serif; outline: none; cursor: pointer;
+    }
+    .league-selector select:focus { border-color: var(--green); }
+ 
+    /* TABS */
+    .stats-tabs {
+      display: flex; gap: 0; padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-family: 'Oswald', sans-serif; font-size: 0.9rem; letter-spacing: 1px;
+      padding: 0.75rem 1.3rem; cursor: pointer;
+      border-bottom: 3px solid transparent; transition: all .2s;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active.scorers-tab  { color: var(--green);  border-bottom-color: var(--green); }
+    .tab-btn.active.yellow-tab   { color: var(--yellow); border-bottom-color: var(--yellow); }
+    .tab-btn.active.red-tab      { color: var(--red);    border-bottom-color: var(--red); }
+ 
+    /* CARD ICON */
+    .card-icon { display: inline-block; width: 13px; height: 19px; border-radius: 2px; flex-shrink: 0; }
+    .card-icon.yellow { background: var(--yellow); }
+    .card-icon.red    { background: var(--red); }
+ 
+    /* CONTENT */
+    .content-area { padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+ 
+    /* PLAYER CARD */
+    .player-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1.2rem;
+      margin-bottom: 0.6rem; transition: border-color .2s, transform .15s;
+      animation: slideIn .35s ease both;
+    }
+    .player-card:hover { border-color: var(--green-dim); transform: translateX(5px); }
+    @keyframes slideIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+ 
+    /* RANK */
+    .rank { font-family:'Oswald',sans-serif; font-size:1.1rem; font-weight:700; color:var(--muted); width:28px; text-align:center; flex-shrink:0; }
+    .rank-1 { color:#ffd700; } .rank-2 { color:#c0c0c0; } .rank-3 { color:#cd7f32; }
+ 
+    /* PHOTO */
+    .player-photo { width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--border); flex-shrink:0; background:var(--surface); }
+    .player-photo-placeholder { width:52px; height:52px; border-radius:50%; background:var(--surface); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:1.2rem; flex-shrink:0; }
+ 
+    /* INFO */
+    .player-info { flex:1; min-width:0; }
+    .player-name { font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .team-row { display:flex; align-items:center; gap:0.4rem; margin-top:0.25rem; }
+    .team-logo-sm { height:18px; width:18px; object-fit:contain; }
+    .team-name-sm { font-size:0.78rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ 
+    /* STAT BADGE */
+    .stat-badge { display:flex; align-items:center; gap:0.4rem; padding:0.35rem 0.9rem; border-radius:20px; font-family:'Oswald',sans-serif; font-size:1rem; font-weight:700; flex-shrink:0; }
+    .badge-goals  { background:rgba(0,230,118,.12); color:var(--green);  border:1px solid rgba(0,230,118,.25); }
+    .badge-yellow { background:rgba(255,214,0,.12);  color:var(--yellow); border:1px solid rgba(255,214,0,.25); }
+    .badge-red    { background:rgba(244,67,54,.12);  color:var(--red);    border:1px solid rgba(244,67,54,.25); }
+ 
+    /* LOADING / EMPTY */
+    .loading-state, .empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem 1rem; color:var(--muted); gap:1rem; }
+    .spinner { width:36px; height:36px; border:3px solid var(--border); border-top-color:var(--green); border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .empty-state i { font-size:2.5rem; }
+ 
+    .section-title { font-family:'Oswald',sans-serif; font-size:0.78rem; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:1rem; }
+ 
+    @media (max-width:576px) {
+      .player-name { font-size:.9rem; }
+      .stat-badge  { padding:.25rem .6rem; font-size:.9rem; }
+      .content-area { padding:1rem; }
+    }
+/* ── Mini stats row (goals + yellow + red on every player card) ── */
+.mini-stats {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+  flex-wrap: wrap;
+}
+.mini-stat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+}
+.mini-stat.goals-mini  { color: var(--green); }
+.mini-stat.yellow-mini { color: #ffd600; }
+.mini-stat.red-mini    { color: #ff5252; }
